@@ -1,0 +1,209 @@
+# GM AI Definitivo - EVA1 + Agentes EV2
+
+Proyecto GM-COMPONENTS con frontend Angular/Ionic, backend de recomendaciones, proxy IA y microservicio de agentes EV2 en Python.
+
+## Requisitos
+
+Antes de ejecutar el proyecto, instala:
+
+- Node.js LTS, recomendado Node 20
+- npm
+- Python 3.11
+- Git
+
+Verifica versiones:
+
+```powershell
+node --version
+npm --version
+py -3.11 --version
+Configuracion de variables de entorno
+El proyecto necesita archivos .env locales. Estos archivos no se suben a GitHub.
+
+Debes crear estos archivos copiando sus ejemplos:
+
+copy backend\.env.example backend\.env
+copy groq-proxy\.env.example groq-proxy\.env
+copy agentes\.env.example agentes\.env
+Luego completa las claves necesarias dentro de cada .env.
+
+Variables importantes:
+
+GROQ_API_KEY=TU_GROQ_API_KEY
+VOYAGE_API_KEY=TU_VOYAGE_API_KEY
+El servicio de agentes usa por defecto:
+
+AGENTES_HOST=127.0.0.1
+AGENTES_PORT=8011
+FAQ_API_URL=http://127.0.0.1:8787/api/faq
+RECOMMENDATION_API_URL=http://127.0.0.1:4000/api/recommendations/chat
+CATALOG_API_URL=https://gmcomponents.onrender.com/backend/products/
+Instalacion de dependencias
+Puedes instalar todo automáticamente con:
+
+.\instalar-dependencias.bat
+Ese archivo instala dependencias de:
+
+Frontend Angular/Ionic
+Backend de recomendaciones
+Groq Proxy
+Servicio Python de agentes
+Si prefieres hacerlo manualmente:
+
+npm install
+cd backend
+npm install
+cd ..\groq-proxy
+npm install
+cd ..\agentes
+py -3.11 -m pip install -r requirements.txt
+Ejecutar todo el proyecto
+La forma recomendada es usar:
+
+.\levantar-todo.bat
+Ese archivo abre las ventanas necesarias para:
+
+Backend de recomendaciones en http://127.0.0.1:4000
+Groq Proxy en http://127.0.0.1:8787
+Servicio de agentes EV2 en http://127.0.0.1:8011
+Frontend en http://localhost:4200
+Luego abre el navegador en:
+
+http://localhost:4200
+Ejecucion manual
+Si necesitas levantar cada servicio manualmente, abre 4 terminales.
+
+Terminal 1:
+
+cd backend
+npm start
+Terminal 2:
+
+cd groq-proxy
+npm start
+Terminal 3:
+
+cd agentes
+py -3.11 -m uvicorn app.main:app --host 127.0.0.1 --port 8011
+Terminal 4:
+
+npm run start:web
+Verificar servicios
+Puedes verificar que todo este funcionando con:
+
+Invoke-RestMethod http://127.0.0.1:4000/api/health
+Invoke-RestMethod http://127.0.0.1:8787/api/health
+Invoke-RestMethod http://127.0.0.1:8011/health
+Uso en frontend
+Entra a:
+
+http://localhost:4200
+Luego abre la seccion:
+
+IA Hub
+Modos disponibles:
+
+FAQ IA: consulta directa al modulo FAQ.
+Recomendaciones: flujo guiado de recomendaciones.
+Agentes EV2: agente con memoria, herramientas, planificacion y evidencia multiagente.
+Agentes EV2
+La seccion Agentes EV2 incluye:
+
+FAQ Agent
+Recommendation Agent
+memoria de sesion
+plan de decision
+evidencia multiagente desplegable
+uso de herramientas REST
+integracion con FAQ, catalogo y recomendaciones
+El flujo recomendado para probar Recommendation Agent es:
+
+necesito una tarjeta grafica para gaming
+Luego ingresar presupuesto:
+
+450000
+Despues continuar con las preguntas de marca, uso y prioridad.
+
+Consola de agentes
+Tambien puedes probar los agentes por consola con:
+
+.\chat-agentes.bat
+Comandos disponibles dentro de la consola:
+
+/faq que vende gm components
+/rec necesito una tarjeta grafica para gaming
+/memoria
+/persistir
+/salir
+Archivos importantes
+Frontend:
+
+src/app/ia-hub/ia-hub.page.ts
+src/app/ia-hub/ia-hub.page.html
+src/app/ia-hub/ia-hub.page.scss
+src/app/services/agent-ev2.service.ts
+src/app/models/agent.models.ts
+Proxy IA:
+
+groq-proxy/server.js
+groq-proxy/routes/agent.route.js
+groq-proxy/services/agent.service.js
+groq-proxy/routes/faq.route.js
+groq-proxy/routes/recommendation.route.js
+Agentes EV2:
+
+agentes/app/main.py
+agentes/app/services/agent_service.py
+agentes/app/services/memory_service.py
+agentes/app/agents/router_agent.py
+agentes/app/agents/memory_agent.py
+agentes/app/agents/faq_agent.py
+agentes/app/agents/recommendation_agent.py
+agentes/app/agents/catalog_agent.py
+agentes/app/agents/document_agent.py
+Memoria
+La memoria persistente de agentes se guarda localmente en:
+
+agentes/data/memory
+Esa carpeta no debe subirse al repositorio.
+
+Archivos que no deben subirse
+No subir:
+
+.env
+backend/.env
+groq-proxy/.env
+agentes/.env
+node_modules
+backend/node_modules
+groq-proxy/node_modules
+agentes/data/memory
+agentes/output
+Si vas a subir a GitHub, revisa antes:
+
+git status --short
+Problemas comunes
+Si aparece tsx no se reconoce, instala dependencias en backend:
+
+cd backend
+npm install
+Si aparece No module named fastapi, instala dependencias Python:
+
+cd agentes
+py -3.11 -m pip install -r requirements.txt
+Si Angular marca imports en rojo, instala dependencias en la raiz:
+
+npm install
+Si npm run build falla con spawn EPERM usando Node 25, usa Node.js LTS, recomendado Node 20.
+
+Orden recomendado para otro PC
+Instalar Node.js LTS.
+Instalar Python 3.11.
+Clonar el repositorio.
+Crear los .env desde los .env.example.
+Ejecutar:
+.\instalar-dependencias.bat
+Ejecutar:
+.\levantar-todo.bat
+Abrir:
+http://localhost:4200

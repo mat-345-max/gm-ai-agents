@@ -1,0 +1,217 @@
+@host = http://127.0.0.1:8011
+@session_raw = sesion-debug-raw-001
+@session_llm = sesion-debug-llm-001
+@session_rec = sesion-debug-rec-001
+@session_doc = sesion-debug-doc-001
+
+### Health
+GET {{host}}/health
+
+### Root
+GET {{host}}/
+
+### 1) Previsualizar plan FAQ
+POST {{host}}/agent/plan
+Content-Type: application/json
+
+{
+  "session_id": "{{session_raw}}",
+  "user_message": "que vende gm components",
+  "debug": true,
+  "metadata": {}
+}
+
+### 2) FAQ en modo debug true
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_raw}}",
+  "user_message": "que vende gm components",
+  "debug": true,
+  "metadata": {
+    "user_name": "Usuario Demo",
+    "user_email": "demo@gmcomponents.cl"
+  }
+}
+
+### 3) FAQ en modo debug false
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_llm}}",
+  "user_message": "que vende gm components",
+  "debug": false,
+  "metadata": {
+    "user_name": "Usuario Demo",
+    "user_email": "demo@gmcomponents.cl"
+  }
+}
+
+### 4) Previsualizar plan catalogo
+POST {{host}}/agent/plan
+Content-Type: application/json
+
+{
+  "session_id": "{{session_raw}}",
+  "user_message": "busca tarjetas graficas amd",
+  "debug": true,
+  "metadata": {
+    "force_intent": "catalog",
+    "query": "amd",
+    "category": "Tarjetas Graficas",
+    "brand": "AMD",
+    "limit": 5
+  }
+}
+
+### 5) Catalogo en modo debug true
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_raw}}",
+  "user_message": "busca tarjetas graficas amd",
+  "debug": true,
+  "metadata": {
+    "force_intent": "catalog",
+    "query": "amd",
+    "category": "Tarjetas Graficas",
+    "brand": "AMD",
+    "limit": 5
+  }
+}
+
+### 6) Catalogo en modo debug false
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_llm}}",
+  "user_message": "busca tarjetas graficas amd",
+  "debug": false,
+  "metadata": {
+    "force_intent": "catalog",
+    "query": "amd",
+    "category": "Tarjetas Graficas",
+    "brand": "AMD",
+    "limit": 5
+  }
+}
+
+### 7) Previsualizar recomendacion sin presupuesto
+POST {{host}}/agent/plan
+Content-Type: application/json
+
+{
+  "session_id": "{{session_rec}}",
+  "user_message": "quiero una grafica amd para gaming",
+  "debug": true,
+  "metadata": {}
+}
+
+### 8) Recomendacion sin presupuesto
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_rec}}",
+  "user_message": "quiero una grafica amd para gaming",
+  "debug": true,
+  "metadata": {}
+}
+
+### 9) Recomendacion con presupuesto en debug true
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_rec}}",
+  "user_message": "quiero una grafica amd para gaming",
+  "debug": true,
+  "metadata": {
+    "budget": 600000
+  }
+}
+
+### 10) Seguimiento de recomendacion en la misma sesion
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_rec}}",
+  "user_message": "calidad/precio",
+  "debug": true,
+  "metadata": {}
+}
+
+### 11) Recomendacion completa en debug false
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_llm}}",
+  "user_message": "quiero una grafica amd para gaming",
+  "debug": false,
+  "metadata": {
+    "budget": 600000
+  }
+}
+
+### 12) Generar documento desde memoria
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_doc}}",
+  "user_message": "genera un informe con lo conversado",
+  "debug": true,
+  "metadata": {
+    "force_intent": "document",
+    "document_title": "Informe de sesion demo",
+    "file_name": "informe-sesion-demo",
+    "extension": "md"
+  }
+}
+
+### 13) Generar documento con contenido manual
+POST {{host}}/agent/run
+Content-Type: application/json
+
+{
+  "session_id": "{{session_doc}}",
+  "user_message": "guardar reporte",
+  "debug": true,
+  "metadata": {
+    "force_intent": "document",
+    "document_title": "Reporte manual",
+    "file_name": "reporte-manual",
+    "extension": "md",
+    "document_content": "Resumen operativo:\n- Se consulto FAQ\n- Se reviso catalogo\n- Se inicio flujo de recomendacion"
+  }
+}
+
+### 14) Ver memoria sesion raw
+GET {{host}}/agent/memory/{{session_raw}}
+
+### 15) Ver memoria sesion llm
+GET {{host}}/agent/memory/{{session_llm}}
+
+### 16) Ver memoria sesion recomendacion
+GET {{host}}/agent/memory/{{session_rec}}
+
+### 17) Ver memoria sesion documentos
+GET {{host}}/agent/memory/{{session_doc}}
+
+### 18) Limpiar memoria sesion raw
+DELETE {{host}}/agent/memory/{{session_raw}}
+
+### 19) Limpiar memoria sesion llm
+DELETE {{host}}/agent/memory/{{session_llm}}
+
+### 20) Limpiar memoria sesion recomendacion
+DELETE {{host}}/agent/memory/{{session_rec}}
+
+### 21) Limpiar memoria sesion documentos
+DELETE {{host}}/agent/memory/{{session_doc}}
